@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarVerify scholarship guidance and tracking prototype">
+  <title>ScholarVerify | Smart Scholarship Verification</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+    <div class="auth-intro">
+      <a class="brand auth-brand" href="#login"><span class="brand-icon">🎓</span><span>Scholar<span class="brand-accent">Verify</span></span></a>
+      <p class="eyebrow">SMART SCHOLARSHIP VERIFICATION</p>
+      <h1 id="authTitle">Your education journey, <span>made simpler.</span></h1>
+      <p class="auth-description">A single place to discover scholarship opportunities, prepare documents and follow application progress.</p>
+      <div class="auth-highlights">
+        <div><span>✓</span><p><strong>Student workspace</strong><br>Explore and track your scholarship journey.</p></div>
+        <div><span>✓</span><p><strong>Administrator workspace</strong><br>Review and update demo application statuses.</p></div>
+      </div>
+      <div class="auth-illustration" aria-hidden="true"><span class="auth-orbit"></span><span class="auth-book">📚</span><span class="auth-cap">🎓</span><span class="auth-star">✦</span></div>
+      <p class="auth-footnote">Academic demonstration prototype · Sample scholarship data</p>
+    </div>
+
+    <div class="auth-card" id="login">
+      <div class="auth-card-heading">
+        <p class="eyebrow">WELCOME TO SCHOLARVERIFY</p>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Choose your account type to open the correct workspace.</p>
+      </div>
+
+      <div class="role-tabs" role="tablist" aria-label="Choose login type">
+        <button class="role-tab active" id="studentTab" type="button" role="tab" aria-selected="true" aria-controls="studentLoginPanel" data-role="student"><span>🎓</span> Student</button>
+        <button class="role-tab" id="adminTab" type="button" role="tab" aria-selected="false" aria-controls="adminLoginPanel" data-role="admin"><span>🛡️</span> Administrator</button>
+      </div>
+
+      <div id="studentLoginPanel" class="login-panel" role="tabpanel" aria-labelledby="studentTab">
+        <form id="studentLoginForm" novalidate>
+          <label for="studentLoginEmail">Student email</label>
+          <input id="studentLoginEmail" type="email" autocomplete="username" placeholder="Enter your email" required>
+          <label for="studentLoginPassword">Password</label>
+          <input id="studentLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="button button-primary login-submit" type="submit">Student login <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="demo-credentials"><strong>Student demo account</strong><span>Email: student@demo.com</span><span>Password: Student@123</span></div>
+      </div>
+
+      <div id="adminLoginPanel" class="login-panel" role="tabpanel" aria-labelledby="adminTab" hidden>
+        <form id="adminLoginForm" novalidate>
+          <label for="adminLoginEmail">Administrator email</label>
+          <input id="adminLoginEmail" type="email" autocomplete="username" placeholder="Enter administrator email" required>
+          <label for="adminLoginPassword">Administrator password</label>
+          <input id="adminLoginPassword" type="password" autocomplete="current-password" placeholder="Enter administrator password" required>
+          <button class="button button-primary login-submit" type="submit">Administrator login <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="demo-credentials admin-demo"><strong>Administrator demo account</strong><span>Email: admin@scholarverify.demo</span><span>Password: Admin@123</span></div>
+      </div>
+
+      <p class="login-message" id="loginMessage" role="status" aria-live="polite"></p>
+      <p class="security-note">Demo only: do not enter personal passwords. Real accounts require a secure backend and database.</p>
+    </div>
+  </section>
+
+  <div id="appShell" hidden>
+    <header class="site-header">
+      <a class="brand" href="#home"><span class="brand-icon">🎓</span><span>Scholar<span class="brand-accent">Verify</span></span></a>
+      <nav id="studentNav" aria-label="Student navigation">
+        <a href="#dashboard">Dashboard</a><a href="#finder">Scholarships</a>
+        <a href="#eligibility">Eligibility</a><a href="#checklist">Documents</a><a href="#tracker">Applications</a>
+      </nav>
+      <div class="session-controls"><span id="sessionLabel">Student</span><button class="logout-button" id="logoutButton" type="button">Log out</button></div>
+    </header>
+
+    <main class="container" id="studentWorkspace">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR NEXT STEP STARTS HERE</p>
+          <h1>Make your scholarship journey <span>simpler.</span></h1>
+          <p>Explore scholarship opportunities, check basic eligibility, prepare your documents and track applications—all in one place.</p>
+          <a class="hero-link" href="#finder">Explore scholarships <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="book">📚</div><div class="cap">🎓</div><div class="star star-one">✦</div><div class="star star-two">✧</div></div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="section-title"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Student dashboard</h2></div><span class="sample-label">Personal overview</span></div>
+        <div class="panel profile-panel">
+          <div><h3 id="welcomeName">Welcome, Student!</h3><p class="muted" id="studentSummary">Add your details to personalize your dashboard.</p></div>
+          <form id="profileForm" class="profile-form">
+            <div><label for="studentName">Student name</label><input id="studentName" type="text" maxlength="60" placeholder="Enter your name"></div>
+            <div><label for="studentCourse">Course / Department</label><input id="studentCourse" type="text" maxlength="80" placeholder="Example: B.E. EEE"></div>
+            <div><label for="studentYear">Year of study</label><select id="studentYear"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+            <button class="button button-primary" type="submit">Save profile</button>
+          </form>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">🎓</span><p>Scholarships available</p><strong id="statScholarships">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">📄</span><p>Documents ready</p><strong id="statDocuments">0 / 6</strong></article>
+          <article class="stat-card"><span class="stat-icon">📝</span><p>My applications</p><strong id="statApplications">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">✅</span><p>Approved applications</p><strong id="statApproved">0</strong></article>
+        </div>
+      </section>
+
+      <section class="section" id="finder">
+        <div class="section-title"><div><p class="eyebrow">DISCOVER OPPORTUNITIES</p><h2>Scholarship finder</h2></div><span class="sample-label">Sample data</span></div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search by scholarship or course" aria-label="Search scholarships">
+          <select id="levelFilter" aria-label="Filter by study level"><option value="all">All study levels</option><option value="Undergraduate">Undergraduate</option><option value="Postgraduate">Postgraduate</option><option value="School">School</option></select>
+        </div>
+        <div id="scholarshipList" class="scholarship-grid"></div>
+      </section>
+
+      <section class="section two-column">
+        <div class="panel" id="eligibility">
+          <p class="eyebrow">QUICK SELF-CHECK</p><h2>Basic eligibility checker</h2>
+          <p class="muted">Compare your details with the sample scholarship criteria in this prototype.</p>
+          <form id="eligibilityForm">
+            <label for="studyLevel">Study level</label>
+            <select id="studyLevel" required><option value="">Choose level</option><option>School</option><option>Undergraduate</option><option>Postgraduate</option></select>
+            <label for="marks">Last exam percentage</label>
+            <input id="marks" type="number" min="0" max="100" step="0.1" placeholder="Example: 78" required>
+            <label for="income">Annual family income (₹)</label>
+            <input id="income" type="number" min="0" placeholder="Example: 200000" required>
+            <button class="button button-primary" type="submit">Check eligibility</button>
+          </form>
+          <div id="eligibilityResult" class="result" role="status" aria-live="polite">Your result will appear here.</div>
+        </div>
+
+        <div class="panel" id="checklist">
+          <p class="eyebrow">GET APPLICATION-READY</p><h2>Document checklist</h2>
+          <p class="muted">Tick each document when you have prepared it. Progress is saved in this browser.</p>
+          <div id="documentList" class="document-list">
+            <label class="check-row"><input type="checkbox" value="Identity proof"> Identity proof</label>
+            <label class="check-row"><input type="checkbox" value="Recent photograph"> Recent photograph</label>
+            <label class="check-row"><input type="checkbox" value="Previous marksheet"> Previous marksheet</label>
+            <label class="check-row"><input type="checkbox" value="Income certificate"> Income certificate (if required)</label>
+            <label class="check-row"><input type="checkbox" value="Admission proof"> Admission proof</label>
+            <label class="check-row"><input type="checkbox" value="Bank account details"> Bank account details</label>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p id="progressText" class="progress-text">0 of 6 documents ready</p>
+        </div>
+      </section>
+
+      <section class="section panel" id="tracker">
+        <div class="section-title"><div><p class="eyebrow">STAY ORGANIZED</p><h2>Application tracker</h2></div></div>
+        <form id="applicationForm" class="tracker-form">
+          <div><label for="applicationName">Scholarship name</label><input id="applicationName" type="text" maxlength="100" placeholder="Enter scholarship name" required></div>
+          <div><label for="applicationStatus">Status</label><select id="applicationStatus"><option>Not started</option><option>Preparing documents</option><option>Submitted</option><option>Result awaited</option></select></div>
+          <button class="button button-primary" type="submit">Add application</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Scholarship</th><th>Status</th><th>Action</th></tr></thead><tbody id="applicationRows"><tr><td colspan="3" class="empty">No applications added yet.</td></tr></tbody></table></div>
+      </section>
+
+      <p class="notice"><strong>Note:</strong> Scholarship entries and eligibility rules are illustrative sample data, not verified live schemes. Always confirm current eligibility, deadlines and application details on official scholarship portals. This is a front-end student project prototype; it does not submit official applications.</p>
+    </main>
+
+    <main class="container admin-workspace" id="adminWorkspace" hidden>
+      <section class="admin-hero">
+        <div><p class="eyebrow">ADMINISTRATOR CONTROL CENTER</p><h1>Application <span>management.</span></h1><p>Review the sample applications saved in this browser and update their demo status.</p></div>
+        <div class="admin-hero-icon" aria-hidden="true">🛡️</div>
+      </section>
+      <section class="section">
+        <div class="section-title"><div><p class="eyebrow">WORKSPACE OVERVIEW</p><h2>Application summary</h2></div><span class="sample-label">Local demo records</span></div>
+        <div class="stats-grid admin-stats">
+          <article class="stat-card"><span class="stat-icon">📋</span><p>Total applications</p><strong id="adminTotal">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">⏳</span><p>Pending review</p><strong id="adminPending">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">✅</span><p>Approved</p><strong id="adminApproved">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">❌</span><p>Rejected</p><strong id="adminRejected">0</strong></article>
+        </div>
+      </section>
+      <section class="section panel" id="adminApplications">
+        <div class="section-title"><div><p class="eyebrow">APPLICATION REVIEW</p><h2>All demo applications</h2></div><button class="button button-secondary" id="refreshAdmin" type="button">Refresh list</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Email</th><th>Scholarship</th><th>Current status</th><th>Update status</th></tr></thead><tbody id="adminApplicationRows"><tr><td colspan="5" class="empty">No applications are available in this browser.</td></tr></tbody></table></div>
+      </section>
+      <p class="notice"><strong>Demo limitation:</strong> This administrator view can only review records stored in the same browser. It cannot receive applications from other students or devices. Real multi-user administration needs a backend, database and server-side role permissions.</p>
+    </main>
+    <section class="chatbot-widget" id="chatbotWidget" aria-label="ScholarBot assistant">
+      <section class="chatbot-panel" id="chatbotPanel" aria-label="ScholarBot chat" hidden>
+        <header class="chatbot-header">
+          <div class="chatbot-avatar" aria-hidden="true">✦</div>
+          <div class="chatbot-heading">
+            <strong>ScholarBot</strong>
+            <span id="chatbotRoleLabel">ScholarVerify assistant</span>
+          </div>
+          <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        <div class="chatbot-suggestions" id="chatbotSuggestions" aria-label="Suggested questions"></div>
+        <form class="chatbot-form" id="chatbotForm">
+          <label class="sr-only" for="chatbotInput">Type your question</label>
+          <input id="chatbotInput" type="text" maxlength="500" placeholder="Ask how to use ScholarVerify…" autocomplete="off" required>
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="chatbot-disclaimer">Demo help assistant · Replies use built-in guidance, not a live AI service.</p>
+      </section>
+      <button class="chatbot-launcher" id="chatbotLauncher" type="button" aria-label="Open ScholarBot chat" aria-expanded="false" aria-controls="chatbotPanel">
+        <span class="chatbot-launcher-icon" aria-hidden="true">✦</span><span class="chatbot-launcher-text">Ask ScholarBot</span>
+      </button>
+    </section>
+    <footer>ScholarVerify · Student project prototype</footer>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+*{box-sizing:border-box}
+:root{--ink:#202a3b;--muted:#68758a;--purple:#5b50c8;--pale:#f5f4ff;--line:#e7e9f1}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fbfbfe}
+.site-header{min-height:72px;padding:12px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand-icon{width:37px;height:37px;display:grid;place-items:center;background:#f0efff;border-radius:12px}
+.brand-accent,h1 span{color:var(--purple)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#59647a;text-decoration:none;font-size:12px;font-weight:650}nav a:hover{color:var(--purple)}
+.container{width:min(1100px,92%);margin:auto}
+.hero{margin:34px 0 55px;padding:52px 6%;min-height:315px;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;border-radius:25px;background:linear-gradient(115deg,#f0efff,#f8f5ff 60%,#eeeaff)}
+.hero-copy{max-width:570px;position:relative;z-index:1}.eyebrow{color:var(--purple);font-size:10px;font-weight:850;letter-spacing:1.5px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,51px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 15px}.hero-copy>p:not(.eyebrow){color:var(--muted);line-height:1.7;max-width:510px;font-size:14px}
+.hero-link{display:inline-block;margin-top:12px;padding:12px 17px;border-radius:10px;color:#fff;background:var(--purple);text-decoration:none;font-size:13px;font-weight:700}.hero-art{width:250px;height:220px;flex-shrink:0;position:relative;display:grid;place-items:center}
+.sun{width:180px;height:180px;border-radius:50%;background:#dedbff;position:absolute}.book{position:absolute;font-size:95px;transform:translateY(22px)}.cap{position:absolute;font-size:75px;transform:translate(43px,-55px) rotate(10deg)}.star{position:absolute;color:#8d82e8;font-size:32px}.star-one{top:10px;left:10px}.star-two{right:4px;bottom:20px}
+.section{margin:0 0 54px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}h2{font-size:25px;margin:0;letter-spacing:-.5px}
+.sample-label{background:#fff5df;color:#9b6a13;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.filters{display:flex;gap:12px;margin-bottom:17px}input,select{width:100%;min-width:0;border:1px solid #dfe3ed;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus{border-color:#8178dc;box-shadow:0 0 0 3px #efedff}.filters input{flex:2}.filters select{flex:1}
+.scholarship-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.scholarship-card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.scholarship-card{display:flex;flex-direction:column;min-height:205px}.card-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#f0efff;font-size:20px;margin-bottom:13px}
+.scholarship-card h3{margin:0 0 7px;font-size:16px}.scholarship-card p{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 12px}
+.card-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.level{color:#5c51c5;background:#f2f0ff;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.card-meta button{border:0;background:none;color:var(--purple);font-weight:750;font-size:12px;cursor:pointer}
+.two-column{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel h2{font-size:21px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+form label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}.button{border:0;border-radius:10px;padding:12px 15px;font-size:12px;font-weight:750;cursor:pointer}.button-primary{background:var(--purple);color:white}#eligibilityForm .button{width:100%;margin-top:17px}
+.result{margin-top:14px;padding:12px;background:#f6f5ff;color:#625a9c;border-radius:10px;font-size:12px;line-height:1.5}
+.document-list{display:grid;gap:2px;margin-top:15px}.check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f1f5;font-size:13px!important;font-weight:500!important;margin:0!important}.check-row input{width:16px;height:16px;accent-color:var(--purple)}
+.progress-track{height:8px;background:#eeeef5;border-radius:20px;margin-top:18px;overflow:hidden}.progress-track div{height:100%;width:0;background:#36a779;border-radius:20px;transition:width .2s}.progress-text{font-size:11px;color:var(--muted);margin:8px 0 0}
+.tracker-form{display:grid;grid-template-columns:2fr 1.2fr auto;align-items:end;gap:12px}.tracker-form label{margin-top:0}.table-wrap{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:13px 10px;border-bottom:1px solid #edf0f5}th{color:#7b8496;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td button{color:#bd4051;border:0;background:none;cursor:pointer;font-weight:700}.status-select{max-width:190px;padding:8px;font-size:12px}.empty{color:#8992a3;text-align:center}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info-card{background:#102d50;color:#fff;border:1px solid #1e6592;border-radius:28px;padding:24px 22px}.info-card h3{font-size:16px;color:#59c1e8;margin:0 0 18px}.info-card:nth-child(2) h3{color:#ffd05a}.info-card ul{padding-left:18px;margin:0}.info-card li{font-size:13px;font-weight:600;line-height:1.55;margin:0 0 13px}.info-card li:last-child{margin-bottom:0}
+.notice{margin:0 0 40px;padding:17px 20px;border-radius:12px;background:#fff8e9;color:#7a622e;font-size:12px;line-height:1.65}footer{text-align:center;padding:22px;color:#9299a8;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:760px){.site-header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero-art{width:160px}.scholarship-grid{grid-template-columns:repeat(2,1fr)}.tracker-form{grid-template-columns:1fr 1fr}.tracker-form button{grid-column:1/-1}.info-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.hero{padding:30px 7%;margin-top:20px}.hero-art{display:none}.filters,.two-column{display:grid;grid-template-columns:1fr}.scholarship-grid{grid-template-columns:1fr}.tracker-form{grid-template-columns:1fr}.tracker-form button{grid-column:auto}.section-title{align-items:flex-start}}
+
+/* Student dashboard */
+.profile-panel{display:grid;grid-template-columns:0.8fr 1.5fr;gap:24px;align-items:center;margin-bottom:16px}
+.profile-panel h3{font-size:20px;margin:0 0 8px}
+.profile-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
+.profile-form label{margin-top:0}
+.profile-form .button{min-height:43px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat-icon{font-size:22px}.stat-card p{font-size:12px;color:var(--muted);margin:10px 0 5px}.stat-card strong{font-size:25px;color:var(--purple)}
+@media(max-width:900px){.profile-panel{grid-template-columns:1fr}.profile-form{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.profile-form{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+
+/* Separate student and administrator sign-in */
+[hidden]{display:none !important}
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,480px);gap:6vw;align-items:center;padding:52px max(6vw,24px);overflow:hidden;background:radial-gradient(circle at 15% 20%,#e8e6ff 0,#f4f3ff 34%,#fbfbfe 70%)}
+.auth-intro{max-width:650px;position:relative;min-height:590px;display:flex;flex-direction:column;justify-content:center}
+.auth-brand{margin-bottom:65px;width:max-content}
+.auth-intro h1{max-width:590px;font-size:clamp(40px,5.4vw,64px);line-height:1.04;margin:0 0 18px}
+.auth-description{max-width:510px;color:var(--muted);font-size:16px;line-height:1.75}
+.auth-highlights{display:grid;gap:14px;margin-top:27px;max-width:500px}
+.auth-highlights>div{display:flex;align-items:center;gap:13px}
+.auth-highlights>div>span{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e5f7ef;color:#26966a;font-weight:900}
+.auth-highlights p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.auth-highlights strong{color:var(--ink);font-size:13px}
+.auth-illustration{position:absolute;right:5%;bottom:16px;width:230px;height:175px;display:grid;place-items:center}
+.auth-orbit{position:absolute;width:165px;height:165px;border-radius:50%;background:linear-gradient(140deg,#d8d4ff,#f0edff);box-shadow:0 18px 35px #645ad41a}
+.auth-book{position:absolute;font-size:92px;transform:translate(-12px,22px)}
+.auth-cap{position:absolute;font-size:68px;transform:translate(47px,-44px) rotate(9deg)}
+.auth-star{position:absolute;right:5px;top:8px;color:#8d82e8;font-size:31px}
+.auth-footnote{position:absolute;left:0;bottom:0;color:#9299a8;font-size:10px}
+.auth-card{width:100%;max-width:480px;padding:34px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px #28315b12}
+.auth-card-heading h2{margin:0 0 7px;font-size:25px}
+.auth-card-heading .muted{margin:0 0 23px}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#f5f4fb;border-radius:13px;margin-bottom:21px}
+.role-tab{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#647087;font:inherit;font-weight:750;font-size:12px;cursor:pointer}
+.role-tab.active{background:#fff;border-color:#e6e4f4;color:var(--purple);box-shadow:0 3px 10px #29215e0d}
+.role-tab span{font-size:16px}
+.login-panel form{display:grid;gap:0}
+.login-panel label{margin:12px 0 6px}
+.login-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:21px;min-height:46px;font-size:13px}
+.demo-credentials{display:grid;gap:5px;margin-top:18px;padding:13px 14px;border:1px solid #e9e6ff;border-radius:11px;background:#faf9ff;color:#656b81;font-size:11px}
+.demo-credentials strong{color:#4d459f;font-size:12px;margin-bottom:2px}
+.admin-demo{background:#f7f9ff;border-color:#e3e8f6}
+.admin-demo strong{color:#445b93}
+.login-message{min-height:18px;margin:12px 0 0;color:#b23d4c;font-size:12px;line-height:1.45}
+.login-message.success{color:#20865e}
+.security-note{padding-top:13px;margin:0;border-top:1px solid #eef0f5;color:#8b93a2;font-size:10px;line-height:1.55}
+.session-controls{display:flex;align-items:center;gap:12px;color:#606b80;font-size:11px;font-weight:700}
+.logout-button{border:1px solid #e1e3ed;background:#fff;color:#554bbd;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}
+.logout-button:hover,.button-secondary:hover{background:#f3f1ff;border-color:#cbc6fb}
+.admin-workspace{padding-top:34px}
+.admin-hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:42px 5%;margin:34px 0 43px;border-radius:23px;background:linear-gradient(115deg,#f0efff,#f7f6ff 62%,#eef4ff)}
+.admin-hero h1{font-size:clamp(32px,4vw,48px);margin:0 0 12px}
+.admin-hero p:not(.eyebrow){max-width:570px;color:var(--muted);font-size:13px;line-height:1.65}
+.admin-hero-icon{flex:0 0 120px;width:120px;height:120px;display:grid;place-items:center;border-radius:30px;background:#fff;font-size:58px;box-shadow:0 12px 30px #554bbd12}
+.admin-stats{margin-bottom:0}
+.button-secondary{padding:10px 13px;border:1px solid #e1defb;background:#faf9ff;color:#554bbd;border-radius:9px;font-size:11px;font-weight:750;cursor:pointer}
+.status-pill{display:inline-block;padding:6px 9px;border-radius:30px;background:#f1f0fb;color:#6058a8;font-size:10px;font-weight:750;white-space:nowrap}
+.status-pill.approved{background:#e8f7ef;color:#20865e}
+.status-pill.rejected{background:#fff0f1;color:#b33e4d}
+.status-pill.pending{background:#fff7e7;color:#9c701d}
+.admin-status-select{min-width:145px;max-width:180px;padding:8px;font-size:11px}
+.admin-table-empty{padding:24px 10px}
+@media(max-width:900px){.auth-screen{grid-template-columns:1fr;justify-items:center;gap:25px;padding-top:30px}.auth-intro{min-height:auto;width:min(100%,600px)}.auth-brand{margin-bottom:35px}.auth-intro h1{font-size:clamp(36px,8vw,52px)}.auth-description{font-size:14px}.auth-illustration{display:none}.auth-footnote{position:static;margin-top:25px}.auth-card{max-width:600px}.admin-hero-icon{flex-basis:92px;width:92px;height:92px;font-size:43px}}
+@media(max-width:600px){.auth-screen{padding:25px 16px 32px}.auth-intro{width:100%}.auth-brand{margin-bottom:27px}.auth-intro h1{font-size:37px}.auth-card{padding:23px 18px;border-radius:17px}.role-tab{font-size:11px}.site-header{align-items:flex-start;flex-direction:column}.session-controls{width:100%;justify-content:space-between}.admin-hero{padding:28px 23px;margin-top:20px}.admin-hero-icon{display:none}.admin-hero h1{font-size:34px}.section-title{align-items:flex-start}}
+
+/* Role-aware ScholarBot help widget */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chatbot-widget{position:fixed;right:22px;bottom:20px;z-index:1000;display:flex;align-items:flex-end;flex-direction:column;gap:12px;font-family:inherit}
+.chatbot-launcher{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:30px;background:linear-gradient(135deg,#554bc1,#756be0);color:#fff;box-shadow:0 12px 32px #28215e35;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.chatbot-launcher:hover{transform:translateY(-2px);box-shadow:0 15px 35px #28215e45}
+.chatbot-launcher-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ffffff25;font-size:18px}
+.chatbot-panel{width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 112px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4e4f0;border-radius:19px;background:#fff;box-shadow:0 22px 65px #2026422b}
+.chatbot-header{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(115deg,#f0efff,#f7f6ff);border-bottom:1px solid #eceaf9}
+.chatbot-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#5b50c8;color:#fff;font-size:21px}
+.chatbot-heading{display:grid;gap:3px;flex:1}
+.chatbot-heading strong{font-size:14px;color:#252b40}
+.chatbot-heading span{font-size:10px;color:#737d91}
+.chatbot-close{width:30px;height:30px;border:0;border-radius:9px;background:#fff;color:#626b80;font-size:22px;line-height:1;cursor:pointer}
+.chatbot-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:15px;background:#fcfcff}
+.chatbot-message{max-width:91%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.chatbot-message p{margin:0;white-space:pre-line}
+.chatbot-message.from-bot{align-self:flex-start;background:#f0effb;color:#343a50;border-bottom-left-radius:4px}
+.chatbot-message.from-user{align-self:flex-end;background:#5b50c8;color:#fff;border-bottom-right-radius:4px}
+.chatbot-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chatbot-action{padding:7px 9px;border:1px solid #d8d4fa;border-radius:9px;background:#fff;color:#554bbd;font-size:10px;font-weight:750;cursor:pointer}
+.chatbot-action:hover{background:#f7f6ff}
+.chatbot-suggestions{display:flex;gap:7px;overflow-x:auto;padding:0 13px 11px;scrollbar-width:thin}
+.chatbot-suggestion{flex:0 0 auto;padding:7px 9px;border:1px solid #e0def1;border-radius:20px;background:#fff;color:#625b9c;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+.chatbot-suggestion:hover{border-color:#bcb6f0;background:#f8f7ff}
+.chatbot-form{display:flex;gap:8px;align-items:center;padding:11px 12px;border-top:1px solid #eff0f5;background:#fff}
+.chatbot-form input{padding:11px 12px;border-radius:12px;font-size:12px}
+.chatbot-form button{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:12px;background:#5b50c8;color:#fff;font-size:17px;cursor:pointer}
+.chatbot-disclaimer{margin:0;padding:0 13px 10px;background:#fff;color:#8a91a0;font-size:9px;text-align:center}
+@media(max-width:540px){.chatbot-widget{right:12px;bottom:12px}.chatbot-panel{height:min(560px,calc(100vh - 90px));width:calc(100vw - 24px)}.chatbot-launcher{min-height:48px;padding:0 15px}}
